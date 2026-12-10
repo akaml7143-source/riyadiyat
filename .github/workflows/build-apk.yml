@@ -1,5 +1,7 @@
 name: Build Riyadiyat APK
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +21,7 @@ jobs:
           cp pubspec.yaml /tmp/riyadiyat_app/pubspec.yaml
           rm -rf /tmp/riyadiyat_app/lib /tmp/riyadiyat_app/assets
           cp -R lib assets /tmp/riyadiyat_app/
+          rm -rf /tmp/riyadiyat_app/test
           cd /tmp/riyadiyat_app
           sed -i 's/android:label="riyadiyat"/android:label="رياضيات"/' android/app/src/main/AndroidManifest.xml
           flutter pub get
