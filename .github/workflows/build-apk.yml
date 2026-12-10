@@ -14,23 +14,25 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Generate Android Flutter project
+      - name: Generate Android and iOS Flutter project
         run: |
           mkdir -p /tmp/riyadiyat_app
-          flutter create --platforms=android --org com.kamelapps --project-name riyadiyat /tmp/riyadiyat_app
+          flutter create --platforms=android,ios --org com.kamelapps --project-name riyadiyat /tmp/riyadiyat_app
           cp pubspec.yaml /tmp/riyadiyat_app/pubspec.yaml
           rm -rf /tmp/riyadiyat_app/lib /tmp/riyadiyat_app/assets
           cp -R lib assets /tmp/riyadiyat_app/
           rm -rf /tmp/riyadiyat_app/test /tmp/riyadiyat_app/analysis_options.yaml
           cd /tmp/riyadiyat_app
-          sed -i 's/android:label="riyadiyat"/android:label="رياضيات"/' android/app/src/main/AndroidManifest.xml
+          sed -i 's/android:label="riyadiyat"/android:label="riyadiyat"/' android/app/src/main/AndroidManifest.xml
+          sed -i 's/<key>CFBundleDisplayName<\/key>/<key>CFBundleDisplayName<\/key>/' ios/Runner/Info.plist
+          sed -i '/<key>CFBundleDisplayName<\/key>/{n;s/<string>.*<\/string>/<string>riyadiyat<\/string>/;}' ios/Runner/Info.plist
           flutter pub get
           flutter analyze --no-pub
           flutter build apk --release
           mkdir -p "$GITHUB_WORKSPACE/output"
-          cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/output/Riyadiyat.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/output/riyadiyat.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: Riyadiyat-APK
-          path: output/Riyadiyat.apk
+          name: riyadiyat-APK
+          path: output/riyadiyat.apk
           retention-days: 30
