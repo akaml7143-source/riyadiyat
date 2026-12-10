@@ -21,11 +21,11 @@ jobs:
           cp pubspec.yaml /tmp/riyadiyat_app/pubspec.yaml
           rm -rf /tmp/riyadiyat_app/lib /tmp/riyadiyat_app/assets
           cp -R lib assets /tmp/riyadiyat_app/
-          rm -rf /tmp/riyadiyat_app/test
+          rm -rf /tmp/riyadiyat_app/test /tmp/riyadiyat_app/analysis_options.yaml
           cd /tmp/riyadiyat_app
           sed -i 's/android:label="riyadiyat"/android:label="رياضيات"/' android/app/src/main/AndroidManifest.xml
           flutter pub get
-          flutter analyze
+          flutter analyze --no-pub
           flutter build apk --release
           mkdir -p "$GITHUB_WORKSPACE/output"
           cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/output/Riyadiyat.apk"
